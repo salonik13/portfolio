@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Saloni Kumari | Portfolio</title>
+
+  <style>
+
+    @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family:'Roboto',sans-serif;
+      background:linear-gradient(135deg,#1e3c72,#2a5298);
+      color:white;
+      overflow-x:hidden;
+      position:relative;
+    }
+
+    /* Animated Background */
+
+    body::before{
+      content:"";
+      position:fixed;
+      top:0;
+      left:0;
+      width:200%;
+      height:200%;
+      background:url('https://media.giphy.com/media/26AHONQ79FdWZhAI0/giphy.gif') repeat;
+      opacity:0.08;
+      animation:glitter 60s linear infinite;
+      pointer-events:none;
+      z-index:-1;
+    }
+
+    @keyframes glitter{
+
+      0%{
+        transform:translate(0,0);
+      }
+
+      100%{
+        transform:translate(-500px,-500px);
+      }
+    }
+
+    nav{
+      display:flex;
+      gap:20px;
+      padding:15px 40px;
+      background:rgba(255,255,255,0.1);
+      backdrop-filter:blur(10px);
+      border-bottom:1px solid rgba(255,255,255,0.2);
+      position:sticky;
+      top:0;
+      z-index:100;
+    }
+
+    nav button{
+      background:none;
+      border:none;
+      color:white;
+      font-size:16px;
+      font-weight:600;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    nav button:hover{
+      color:#ffeb3b;
+      transform:scale(1.1);
+    }
+
+    .portfolio-title{
+      font-size:42px;
+      font-weight:bold;
+      margin:20px 40px;
+      color:#ffeb3b;
+      text-shadow:0 0 15px #ffeb3b;
+    }
+
+    .container{
+      display:flex;
+      max-width:1000px;
+      margin:40px auto;
+      background:rgba(255,255,255,0.1);
+      border-radius:20px;
+      overflow:hidden;
+      box-shadow:0 10px 30px rgba(0,0,0,0.4);
+      backdrop-filter:blur(10px);
+    }
+
+    .left{
+      flex:1;
+      padding:60px 40px;
+    }
+
+    .left h3{
+      color:#ffe082;
+      margin-bottom:10px;
+      letter-spacing:2px;
+    }
+
+    .left h1{
+      font-size:45px;
+      margin-bottom:20px;
+    }
+
+    .left p{
+      line-height:1.8;
+      color:#ddd;
+      margin-bottom:25px;
+    }
+
+    .buttons{
+      display:flex;
+      gap:15px;
+    }
+
+    .buttons a{
+      text-decoration:none;
+      padding:12px 22px;
+      border-radius:10px;
+      font-weight:bold;
+      transition:0.3s;
+    }
+
+    .btn-yellow{
+      background:#ffeb3b;
+      color:black;
+    }
+
+    .btn-yellow:hover{
+      transform:translateY(-3px);
+    }
+
+    .btn-outline{
+      border:2px solid white;
+      color:white;
+    }
+
+    .btn-outline:hover{
+      background:white;
+      color:black;
+    }
+
+    .right{
+      flex:1;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:20px;
+    }
+
+    .right img{
+      width:80%;
+      border-radius:20px;
+      box-shadow:0 10px 25px rgba(0,0,0,0.5);
+    }
+
+    section{
+      max-width:900px;
+      margin:30px auto;
+      background:rgba(255,255,255,0.1);
+      padding:35px;
+      border-radius:15px;
+      display:none;
+      backdrop-filter:blur(10px);
+      box-shadow:0 8px 20px rgba(0,0,0,0.3);
+      animation:fade 0.5s ease;
+    }
+
+    @keyframes fade{
+
+      from{
+        opacity:0;
+        transform:translateY(20px);
+      }
+
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    section h2{
+      color:#ffeb3b;
+      margin-bottom:20px;
+      font-size:30px;
+    }
+
+    section p,
+    li{
+      line-height:1.8;
+      color:#eee;
+    }
+
+    ul{
+      margin-left:20px;
+    }
+
+    .certificate-img{
+      width:250px;
+      margin:12px;
+      border-radius:15px;
+      transition:0.3s;
+    }
+
+    .certificate-img:hover{
+      transform:scale(1.05);
+    }
+
+    footer{
+      text-align:center;
+      margin:40px 0 20px;
+      color:#ddd;
+    }
+
+    @media(max-width:768px){
+
+      .container{
+        flex-direction:column;
+      }
+
+      nav{
+        flex-wrap:wrap;
+        justify-content:center;
+      }
+
+      .left{
+        padding:40px 25px;
+      }
+
+      .left h1{
+        font-size:34px;
+      }
+
+      .portfolio-title{
+        text-align:center;
+        font-size:35px;
+      }
+
+      .right img{
+        width:70%;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <h1 class="portfolio-title">Portfolio</h1>
+
+  <nav>
+
+    <button onclick="showHome()">Home</button>
+
+    <button onclick="showSection('about')">About</button>
+
+    <button onclick="showSection('projects')">Projects</button>
+
+    <button onclick="showSection('skills')">Skills</button>
+
+    <button onclick="showSection('certificates')">Certificates</button>
+
+    <button onclick="showSection('contact')">Contact</button>
+
+  </nav>
+
+  <!-- HOME PAGE -->
+
+  <div class="container">
+
+    <div class="left">
+
+      <h3>ECE STUDENT</h3>
+
+      <h1>Saloni Kumari</h1>
+
+
+    </div>
+
+    <div class="right">
+
+      <img src="pic.jpg.jpg" alt="Profile Photo">
+
+    </div>
+
+  </div>
+
+  <!-- ABOUT -->
+
+  <section id="about">
+
+    <h2>About Me</h2>
+
+    <p>
+      Hello! I'm a B.Tech student specializing in Electronics and Communication Engineering at MIT-WPU, Pune.
+  .
+    </p>
+
+  </section>
+
+  <!-- SKILLS -->
+
+  <section id="skills">
+
+    <h2>Skills</h2>
+    Programming Languages: C, C++, Python,Html,css
+    <br><br>
+    Tools : MATLAB, VS Code , Jupyter Notebook , Google Collab
+
+    </ul>
+
+  </section>
+
+  <!-- PROJECTS -->
+
+  <section id="projects">
+
+    <h2>Projects</h2>
+
+    <h3>Women Safety Smart Bag</h3>
+    <p>
+      • Developed a smart safety system using GPS and GSM for real-time emergency alerts.
+      <br><br>
+      • Integrated a panic button for quick SOS activation.
+      <br><br>
+      • Implemented live location tracking for enhanced user safety.
+      <br><br>
+      • Focused on improving response time and ensuring women’s safety during emergencies.
+
+    </p>
+
+  </section>
+
+  <!-- CERTIFICATES -->
+
+  <section id="certificates">
+
+    <h2>Certificates</h2>
+
+    <ul>
+
+      <li>MATLAB Onramp Certification</li>
+
+      <li>Signal Processing Onramp</li>
+
+      <li>AWS Certificate</li>
+
+    </ul>
+
+    <div style="display:flex; flex-wrap:wrap; justify-content:center;">
+
+      <img src="certificate.png" class="certificate-img">
+
+      <img src="signnal certificate.png" class="certificate-img">
+
+      <img src="aws certificate.png" class="certificate-img">
+
+    </div>
+
+  </section>
+
+  <!-- CONTACT -->
+
+  <section id="contact">
+
+    <h2>Contact</h2>
+
+    <p>Email: kumari.saloni710b@gmail.com</p>
+
+    <p>
+
+      LinkedIn:
+
+      <a href="https://www.linkedin.com/" target="_blank" style="color:#ffeb3b;">
+        linkedin.com
+      </a>
+
+    </p>
+
+  </section>
+
+  <footer>
+
+    <p>© 2025 Saloni Kumari | All Rights Reserved</p>
+
+  </footer>
+
+  <script>
+
+    const sections = document.querySelectorAll("section");
+
+    sections.forEach(section => {
+      section.style.display = "none";
+    });
+
+    function showSection(id){
+
+      document.querySelector(".container").style.display = "none";
+
+      sections.forEach(section => {
+        section.style.display = "none";
+      });
+
+      document.getElementById(id).style.display = "block";
+    }
+
+    function showHome(){
+
+      document.querySelector(".container").style.display = "flex";
+
+      sections.forEach(section => {
+        section.style.display = "none";
+      });
+    }
+
+  </script>
+
+</body>
+</html>
